@@ -268,7 +268,7 @@ write_dacs: entity work.dac_ctrlr
   port map(
     clk => pl_clk0,  
     reset => pl_reset, 
-    tenkhz_trig => acq_trig, --tenkhz_trig,
+    tenkhz_trig => adc_done, --acq_trig, --tenkhz_trig,
     dcct_adcs => dcct_adcs,  
     pid_cntrl => pid_cntrl,
     pid_stat => pid_stat,      

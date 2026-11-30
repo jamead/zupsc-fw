@@ -16,6 +16,7 @@ proc setSources {} {
 
   variable Sources 
   lappend Sources {"../hdl/top_tb.sv" "SystemVerilog"} 
+  lappend Sources {"../hdl/ltc2376_step_model.vhd" "VHDL 2008"}
   
   lappend Sources {"../hdl/top.vhd" "VHDL 2008"} 
   lappend Sources {"../hdl/psc_pkg.vhd" "VHDL 2008"}
@@ -142,6 +143,12 @@ proc doOnCreate {} {
   
   set_property used_in_synthesis false [get_files ${::fwfwk::SrcPath}/hw/hdl/pid_fp_controller_tb.vhd] 
   set_property used_in_simulation true [get_files ${::fwfwk::SrcPath}/hw/hdl/pid_fp_controller_tb.vhd] 
+  
+  set_property used_in_synthesis false [get_files ${::fwfwk::SrcPath}/hw/hdl/pid_fp_controller_tb.vhd] 
+  set_property used_in_simulation true [get_files ${::fwfwk::SrcPath}/hw/hdl/pid_fp_controller_tb.vhd] 
+  
+  set_property used_in_synthesis false [get_files ${::fwfwk::SrcPath}/hw/hdl/ltc2376_step_model.vhd] 
+  set_property used_in_simulation true [get_files ${::fwfwk::SrcPath}/hw/hdl/ltc2376_step_model.vhd] 
   
   #set_property used_in_synthesis false [get_files ${::fwfwk::SrcPath}/hw/hdl/cordic_sine_tb.vhd] 
   #set_property used_in_simulation true [get_files ${::fwfwk::SrcPath}/hw/hdl/cordic_sine_tb.vhd]  

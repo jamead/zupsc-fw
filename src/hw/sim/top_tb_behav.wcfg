@@ -17,15 +17,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="606,784.448502 ns"></ZoomStartTime>
-      <ZoomEndTime time="611,042.695468 ns"></ZoomEndTime>
-      <Cursor1Time time="608,185.000000 ns"></Cursor1Time>
+      <ZoomStartTime time="457,453.241718 ns"></ZoomStartTime>
+      <ZoomEndTime time="461,132.602384 ns"></ZoomEndTime>
+      <Cursor1Time time="458,565.000000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="275"></NameColumnWidth>
-      <ValueColumnWidth column_width="96"></ValueColumnWidth>
+      <ValueColumnWidth column_width="88"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="35" />
+   <WVObjectSize size="40" />
    <wave_markers>
       <marker label="" time="163205000000" />
       <marker label="" time="783205000000" />
@@ -36,55 +36,13 @@
       <marker label="" time="171485000000" />
       <marker label="" time="735345000000" />
       <marker label="" time="608285000000" />
+      <marker label="" time="230925000000" />
+      <marker label="" time="408615000000" />
+      <marker label="" time="458665000000" />
    </wave_markers>
    <wvobject type="array" fp_name="/top_tb/dut/read_dcct_adcs/dcct_params">
       <obj_property name="ElementShortName">dcct_params</obj_property>
       <obj_property name="ObjectShortName">dcct_params</obj_property>
-      <wvobject type="logic" fp_name="/top_tb/dut/read_dcct_adcs/dcct_params.numbits_sel">
-         <obj_property name="ElementShortName">.numbits_sel</obj_property>
-         <obj_property name="ObjectShortName">.numbits_sel</obj_property>
-      </wvobject>
-      <wvobject type="array" fp_name="/top_tb/dut/read_dcct_adcs/dcct_params.ps1">
-         <obj_property name="ElementShortName">.ps1</obj_property>
-         <obj_property name="ObjectShortName">.ps1</obj_property>
-         <obj_property name="isExpanded"></obj_property>
-         <wvobject type="array" fp_name="/top_tb/dut/read_dcct_adcs/dcct_params.ps1.ave_mode">
-            <obj_property name="ElementShortName">.ave_mode[1:0]</obj_property>
-            <obj_property name="ObjectShortName">.ave_mode[1:0]</obj_property>
-         </wvobject>
-         <wvobject type="array" fp_name="/top_tb/dut/read_dcct_adcs/dcct_params.ps1.dcct0_gain">
-            <obj_property name="ElementShortName">.dcct0_gain[23:0]</obj_property>
-            <obj_property name="ObjectShortName">.dcct0_gain[23:0]</obj_property>
-            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
-         </wvobject>
-         <wvobject type="array" fp_name="/top_tb/dut/read_dcct_adcs/dcct_params.ps1.dcct0_offset">
-            <obj_property name="ElementShortName">.dcct0_offset[19:0]</obj_property>
-            <obj_property name="ObjectShortName">.dcct0_offset[19:0]</obj_property>
-            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
-         </wvobject>
-         <wvobject type="array" fp_name="/top_tb/dut/read_dcct_adcs/dcct_params.ps1.dcct1_gain">
-            <obj_property name="ElementShortName">.dcct1_gain[23:0]</obj_property>
-            <obj_property name="ObjectShortName">.dcct1_gain[23:0]</obj_property>
-            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
-         </wvobject>
-         <wvobject type="array" fp_name="/top_tb/dut/read_dcct_adcs/dcct_params.ps1.dcct1_offset">
-            <obj_property name="ElementShortName">.dcct1_offset[19:0]</obj_property>
-            <obj_property name="ObjectShortName">.dcct1_offset[19:0]</obj_property>
-            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
-         </wvobject>
-      </wvobject>
-      <wvobject type="array" fp_name="/top_tb/dut/read_dcct_adcs/dcct_params.ps2">
-         <obj_property name="ElementShortName">.ps2</obj_property>
-         <obj_property name="ObjectShortName">.ps2</obj_property>
-      </wvobject>
-      <wvobject type="array" fp_name="/top_tb/dut/read_dcct_adcs/dcct_params.ps3">
-         <obj_property name="ElementShortName">.ps3</obj_property>
-         <obj_property name="ObjectShortName">.ps3</obj_property>
-      </wvobject>
-      <wvobject type="array" fp_name="/top_tb/dut/read_dcct_adcs/dcct_params.ps4">
-         <obj_property name="ElementShortName">.ps4</obj_property>
-         <obj_property name="ObjectShortName">.ps4</obj_property>
-      </wvobject>
    </wvobject>
    <wvobject type="array" fp_name="/top_tb/dut/write_dacs/dac0/dig_loop/pid_cntrl">
       <obj_property name="ElementShortName">pid_cntrl</obj_property>
@@ -121,6 +79,14 @@
    <wvobject type="logic" fp_name="/top_tb/dut/read_dcct_adcs/dcct_ch0/cnv">
       <obj_property name="ElementShortName">cnv</obj_property>
       <obj_property name="ObjectShortName">cnv</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/top_tb/dut/read_dcct_adcs/conv_done">
+      <obj_property name="ElementShortName">conv_done</obj_property>
+      <obj_property name="ObjectShortName">conv_done</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/top_tb/dut/read_dcct_adcs/done">
+      <obj_property name="ElementShortName">done</obj_property>
+      <obj_property name="ObjectShortName">done</obj_property>
    </wvobject>
    <wvobject type="array" fp_name="/top_tb/dut/read_dcct_adcs/dcct_ch0/dcct0">
       <obj_property name="ElementShortName">dcct0[19:0]</obj_property>
@@ -192,6 +158,10 @@
       <obj_property name="radix_fractionWidth">24</obj_property>
       <obj_property name="radix_otherWidth">8</obj_property>
    </wvobject>
+   <wvobject type="logic" fp_name="/top_tb/dut/write_dacs/dac0/dig_loop/iterm_valid">
+      <obj_property name="ElementShortName">iterm_valid</obj_property>
+      <obj_property name="ObjectShortName">iterm_valid</obj_property>
+   </wvobject>
    <wvobject type="array" fp_name="/top_tb/dut/write_dacs/dac0/dig_loop/pid_sum_f">
       <obj_property name="ElementShortName">pid_sum_f[31:0]</obj_property>
       <obj_property name="ObjectShortName">pid_sum_f[31:0]</obj_property>
@@ -200,10 +170,18 @@
       <obj_property name="radix_fractionWidth">24</obj_property>
       <obj_property name="radix_otherWidth">8</obj_property>
    </wvobject>
+   <wvobject type="logic" fp_name="/top_tb/dut/write_dacs/dac0/dig_loop/sum_valid">
+      <obj_property name="ElementShortName">sum_valid</obj_property>
+      <obj_property name="ObjectShortName">sum_valid</obj_property>
+   </wvobject>
    <wvobject type="array" fp_name="/top_tb/dut/write_dacs/dac0/dig_loop/control_out">
       <obj_property name="ElementShortName">control_out[19:0]</obj_property>
       <obj_property name="ObjectShortName">control_out[19:0]</obj_property>
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/top_tb/dut/write_dacs/dac0/pid_done">
+      <obj_property name="ElementShortName">pid_done</obj_property>
+      <obj_property name="ObjectShortName">pid_done</obj_property>
    </wvobject>
    <wvobject fp_name="divider139" type="divider">
       <obj_property name="label">DAC</obj_property>

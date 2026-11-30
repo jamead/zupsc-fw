@@ -85,6 +85,12 @@ architecture sim of pid_fp_controller_tb is
   signal tick_count    : integer := 0;
   signal time_ns       : real := 0.0;
   signal ramp_active   : boolean := true;
+  
+  signal plant_current_plot : signed(31 downto 0);
+  signal plant_voltage_plot : signed(31 downto 0);
+  signal v_curr_plot        : signed(31 downto 0);
+
+
 
 
   --------------------------------------------------------------------------
@@ -143,6 +149,15 @@ begin
 end function;
 
 begin
+
+
+  -- Convert real values to integers for plotting
+  plant_current_plot <= to_signed(integer(plant_current_a * 1.0e6), 32);
+  plant_voltage_plot <= to_signed(integer(plant_voltage_v * 1.0e6), 32);
+  v_curr_plot        <= to_signed(integer(v_curr_val * 1.0e6), 32);
+
+
+
 
   --------------------------------------------------------------------------
   -- Clock generation

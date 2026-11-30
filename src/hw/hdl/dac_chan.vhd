@@ -77,6 +77,7 @@ END component;
   
   signal dds_out           : std_logic_vector(31 downto 0);
   signal dds_sine          : signed(19 downto 0);
+  signal pid_done          : std_logic;
 
 
 
@@ -232,7 +233,7 @@ port map(
     setpoint => dac_setpt_gainoff,
     feedback => dcct_adcs.dcct1, 
     control_out => dac_setpt_digital,
-    done => open
+    pid_done => pid_done --open
 );  
   
   
@@ -251,7 +252,7 @@ spi_dac:  entity work.dac_ad5781
   port map(
     clk => clk,
     reset => dac_cntrl.reset, 
-	start => gainoff_done,       
+	start => pid_done, --gainoff_done,       
     dac_data => dac_data, 
     dac_ctrl_bits => dac_cntrl.cntrl(4 downto 0),       
     n_sync => n_sync1234, 

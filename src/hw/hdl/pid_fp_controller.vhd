@@ -18,7 +18,7 @@ entity pid_fp_controller is
     setpoint    : in  signed(19 downto 0);
     feedback    : in  signed(19 downto 0); 
     control_out : out signed(19 downto 0); 
-    done        : out std_logic
+    pid_done    : out std_logic
 );
 end entity;
 
@@ -44,6 +44,7 @@ architecture behv of pid_fp_controller is
   signal err_valid       : std_logic;
   signal err_int_valid   : std_logic;
   signal iterm_valid     : std_logic;
+  signal sum_valid       : std_logic;
 
   
   
@@ -207,7 +208,7 @@ sum_term : entity work.fp_add
     s_axis_a_tdata => pterm_f,
     s_axis_b_tvalid => iterm_valid, 
     s_axis_b_tdata => iterm_f,
-    m_axis_result_tvalid => open,
+    m_axis_result_tvalid => sum_valid, --open,
     m_axis_result_tdata => pid_sum_f
   );
 
@@ -216,9 +217,9 @@ sum_term : entity work.fp_add
 setpt_out : entity work.float_to_fix20
   PORT MAP (
     aclk => clk,
-    s_axis_a_tvalid => '1',
+    s_axis_a_tvalid =>  sum_valid, --'1',
     s_axis_a_tdata => pid_sum_f,
-    m_axis_result_tvalid => open,
+    m_axis_result_tvalid => pid_done, --open,
     m_axis_result_tdata => setptout_fp
   );
 
