@@ -248,7 +248,7 @@ dac_data <= std_logic_vector(dac_setpt);
 -- write the SPI DAC
 spi_dac:  entity work.dac_ad5781 
   generic map
-    (SPI_CLK_DIV => 5) --10MHz sclk
+    (SPI_CLK_DIV => 3) --10MHz sclk
   port map(
     clk => clk,
     reset => dac_cntrl.reset, 
