@@ -119,24 +119,10 @@ void display_settings(void)
 
 	  i2c_eeprom_readBytes(0x10, rdBuf, 16);
 
-	  val = rdBuf[0];
-	  xil_printf("Number of Channels: ");
-	  if (val == 0)
-		  xil_printf("2\r\n");
-	  else if (val == 1)
-		  xil_printf("4\r\n");
-	  else
-		  xil_printf("Invalid Setting\r\n");
+     //rdBuf[0] - Was # of channels
+	 //rdBuf[1] - Was resolution
 
 
-	  val = rdBuf[1];
-	  xil_printf("Resolution: ");
-	  if (val == 0)
-		  xil_printf("Medium\r\n");
-	  else if (val == 1)
-		  xil_printf("High\r\n");
-	  else
-		  xil_printf("Invalid Setting\r\n");
 
 	  val = rdBuf[2];
 	  xil_printf("Bandwidth: ");
@@ -147,14 +133,21 @@ void display_settings(void)
 	  else
 		  xil_printf("Invalid Setting\r\n");
 
-	  val = rdBuf[3];
-	  xil_printf("Polarity: ");
-	  if (val == 0)
-		  xil_printf("Bipolar\r\n");
-	  else if (val == 1)
-		  xil_printf("Unipolar\r\n");
-	  else
-		  xil_printf("Invalid Setting\r\n");
+
+	  // Polarity
+	  // Polarity (4 channels packed into low 4 bits of rdBuf[3])
+	  val = rdBuf[3] & 0x0F;   // keep only 4 bits
+
+	  // Print per-channel polarity
+	  for (int ch = 0; ch < 4; ch++) {
+	    u8 p = (val >> ch) & 0x1;
+	    if (p == 0) {
+	        xil_printf("Polarity Ch%d: Bipolar\r\n", ch);
+	    } else {
+	        xil_printf("Polarity Ch%d: Unipolar\r\n", ch);
+		    }
+	  }
+
 
 
 
@@ -212,30 +205,14 @@ void test_eeprom(void) {
 }
 
 
-
-
-void set_numchans(void)
+void set_on1_control(void)
 {
   u8 val;
 
-  xil_printf("\r\nSet Number of Channels of PSC: 0 = 2 Channel, 1 = 4 Channel  ");
+  xil_printf("\r\nSet On1 Control of PSC: 0 = Pulse, 1 = Level  ");
   if ((val = get_binary_input()) != (u8)-1) {
-	 xil_printf("\r\n");
+     xil_printf("\r\n");
 	 i2c_eeprom_writeBytes(0x10, &val, 1);
-     vTaskDelay(pdMS_TO_TICKS(10));
-  }
-  ReadHardwareFlavor();
-}
-
-
-void set_resolution(void)
-{
-  u8 val;
-
-  xil_printf("\r\nSet Resolution of PSC: 0 = Medium (18bit), 1 = High (20bit)  ");
-  if ((val = get_binary_input()) != (u8)-1) {
-	 xil_printf("\r\n");
-	 i2c_eeprom_writeBytes(0x11, &val, 1);
      vTaskDelay(pdMS_TO_TICKS(10));
   }
   ReadHardwareFlavor();
@@ -258,6 +235,42 @@ void set_bandwidth(void)
 
 void set_polarity(void)
 {
+    u8 val;
+    u8 polarity = 0;
+    int ch;
+
+    xil_printf("\r\nSet Polarity of PSC per channel");
+    xil_printf("\r\n0 = Bipolar, 1 = Unipolar\r\n");
+
+    for (ch = 0; ch < 4; ch++) {
+        xil_printf("\r\nChannel %d polarity: ", ch);
+
+        val = get_binary_input();
+        if (val == (u8)-1) {
+            xil_printf("\r\nAborted.\r\n");
+            return;
+        }
+
+        /* Mask to 1 bit and shift into position */
+        polarity |= (val & 0x1) << ch;
+    }
+
+    xil_printf("\r\nFinal polarity bitfield = 0x%X\r\n", polarity);
+
+    i2c_eeprom_writeBytes(0x13, &polarity, 1);
+    vTaskDelay(pdMS_TO_TICKS(100));
+
+    ReadHardwareFlavor();
+}
+
+
+
+
+
+
+/*
+void set_polarity(void)
+{
   u8 val;
 
   xil_printf("\r\nSet Polarity of PSC: 0 = Bipolar, 1 = Unipolar  ");
@@ -268,7 +281,7 @@ void set_polarity(void)
   }
   ReadHardwareFlavor();
 }
-
+*/
 
 
 
@@ -305,40 +318,6 @@ void uart_read_line(char *buffer, int max_len) {
 }
 
 
-
-// This function reads channel, address, and value (int or float) from console
-static
-void receive_console_cmd(void) {
-    char input[100];
-    u32 chan;
-    u32 addr;
-    MsgUnion data;
-    MsgUnion msg_buf[2];  // [0] = addr, [1] = data
-    char val_str[32];
-
-    printf("Enter:  <channel> <command> <value> \n");
-    uart_read_line(input, MAX_INPUT_LEN);
-
-    if (sscanf(input, "%u %u %31s", (unsigned int *)&chan, (unsigned int *)&addr, val_str) != 3) {
-        printf("Invalid input.\n");
-        return;
-    }
-
-
-    // Try float conversion if value contains '.'
-    if (strchr(val_str, '.')) {
-        data.f = strtof(val_str, NULL);
-    } else {
-        data.u = strtoul(val_str, NULL, 10);
-    }
-
-    msg_buf[0].u = htonl(addr);      // network byte order
-    msg_buf[1].u = htonl(data.u);    // send raw bits of float/int
-
-    // Call your handler
-    chan_settings(chan, msg_buf, sizeof(msg_buf));
-
-}
 
 
 
@@ -461,17 +440,14 @@ void console_menu()
 
     static const menu_entry_t menu[] = {
 		{'A', "Display PSC Settings",display_settings},
-		{'B', "Set Number of Channels (2 or 4)", set_numchans},
-		{'C', "Set Resolution (High or Medium)", set_resolution},
-		{'D', "Set Bandwidth (Fast or Slow)", set_bandwidth},
-		{'E', "Set Polarity (Bipolar or Unipolar)", set_polarity},
-		//{'F', "Reboot", reboot},
-	    {'F', "Display Snapshot Stats", print_snapshot_stats},
-	    {'G', "Print FreeRTOS Stats",  printTaskStats},
-	    {'H', "Dump EEPROM", dump_eeprom},
-		{'I', "Clear EEPROM", clear_eeprom},
-		{'J', "Test EEPROM", test_eeprom},
-	    {'K', "Dave Bergman Calibration Mode", receive_console_cmd}
+		{'B', "On1 Control (Level or Pulse)", set_on1_control},
+		{'B', "Set Bandwidth (Fast or Slow)", set_bandwidth},
+		{'C', "Set Polarity (Bipolar or Unipolar)", set_polarity},
+	    {'D', "Display Snapshot Stats", print_snapshot_stats},
+	    {'E', "Print FreeRTOS Stats",  printTaskStats},
+	    {'F', "Dump EEPROM", dump_eeprom},
+		{'G', "Clear EEPROM", clear_eeprom},
+		{'H', "Test EEPROM", test_eeprom}
 	};
 	static const size_t menulen = sizeof(menu)/sizeof(menu_entry_t);
 

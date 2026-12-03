@@ -111,7 +111,7 @@ chan1_on1 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => '1', --,
+    en         => not dig_cntrl.ps1.polarity,  --0=bipolar (pulse), 1=unipolar (level),
     enable_in  => dig_cntrl.ps1.on1,
     en_out     => ps_on1(0), --rcom(0), 
     period_in  => 32d"1000000"  --1ms 
@@ -121,7 +121,7 @@ chan1_on2 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => dig_cntrl.ps1.on2_pulseenb, 
+    en         => '1',  
     enable_in  => dig_cntrl.ps1.on2,
     en_out     => ps_on2(0), --rcom(0), 
     period_in  => 32d"1000000"  --1ms 
@@ -133,7 +133,7 @@ chan2_on1 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => '1', --,
+    en         => not dig_cntrl.ps2.polarity,  --0=bipolar (pulse), 1=unipolar (level),
     enable_in  => dig_cntrl.ps2.on1,
     en_out     => ps_on1(1), --rcom(4), 
     period_in  => 32d"1000000"  --1ms 
@@ -143,7 +143,7 @@ chan2_on2 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => dig_cntrl.ps2.on2_pulseenb, 
+    en         => '1', 
     enable_in  => dig_cntrl.ps2.on2,
     en_out     => ps_on2(1), --rcom(4), 
     period_in  => 32d"1000000"  --1ms 
@@ -154,7 +154,7 @@ chan3_on1 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => '1', --,
+    en         => not dig_cntrl.ps3.polarity,  --0=bipolar (pulse), 1=unipolar (level)
     enable_in  => dig_cntrl.ps3.on1,
     en_out     => ps_on1(2), --rcom(8), 
     period_in  => 32d"1000000"   --1ms
@@ -164,7 +164,7 @@ chan3_on2 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => dig_cntrl.ps3.on2_pulseenb, 
+    en         => '1', 
     enable_in  => dig_cntrl.ps3.on2,
     en_out     => ps_on2(2), --rcom(8), 
     period_in  => 32d"1000000"   --1ms
@@ -175,7 +175,7 @@ chan4_on1 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => '1', --,
+    en         => not dig_cntrl.ps1.polarity,  --0=bipolar (pulse), 1=unipolar (level),
     enable_in  => dig_cntrl.ps4.on1,
     en_out     => ps_on1(3), --rcom(12), 
     period_in  => 32d"1000000"  --1ms
@@ -185,7 +185,7 @@ chan4_on2 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => dig_cntrl.ps4.on2_pulseenb, 
+    en         => '1', 
     enable_in  => dig_cntrl.ps4.on2,
     en_out     => ps_on2(3), --rcom(12), 
     period_in  => 32d"1000000"  --1ms

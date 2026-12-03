@@ -205,7 +205,7 @@ reg_i.ps1_setpt_out.val.data <= std_logic_vector(resize(pid_stat.ps1.setptout,32
 -- Digital Outputs
 dig_cntrl.ps1.on1 <= reg_o.ps1_digout_on1.val.data(0);
 dig_cntrl.ps1.on2 <= reg_o.ps1_digout_on2.val.data(0);
-dig_cntrl.ps1.on2_pulseenb <= reg_o.ps1_digout_on2_pulseenb.val.data(0);
+dig_cntrl.ps1.polarity <= reg_o.polarity.val.data(0);
 dig_cntrl.ps1.reset <= reg_o.ps1_digout_reset.val.data(0);
 dig_cntrl.ps1.spare <= reg_o.ps1_digout_spare.val.data(0);
 dig_cntrl.ps1.park <= reg_o.ps1_digout_park.val.data(0);
@@ -330,7 +330,7 @@ reg_i.ps2_setpt_out.val.data <= std_logic_vector(resize(pid_stat.ps2.setptout,32
 -- Digital Outputs
 dig_cntrl.ps2.on1 <= reg_o.ps2_digout_on1.val.data(0);
 dig_cntrl.ps2.on2 <= reg_o.ps2_digout_on2.val.data(0);
-dig_cntrl.ps2.on2_pulseenb <= reg_o.ps2_digout_on2_pulseenb.val.data(0);
+dig_cntrl.ps2.polarity <= reg_o.polarity.val.data(1);
 dig_cntrl.ps2.reset <= reg_o.ps2_digout_reset.val.data(0);
 dig_cntrl.ps2.spare <= reg_o.ps2_digout_spare.val.data(0);
 dig_cntrl.ps2.park <= reg_o.ps2_digout_park.val.data(0);
@@ -452,7 +452,7 @@ reg_i.ps3_setpt_out.val.data <= std_logic_vector(resize(pid_stat.ps3.setptout,32
 -- Digital Outputs
 dig_cntrl.ps3.on1 <= reg_o.ps3_digout_on1.val.data(0);
 dig_cntrl.ps3.on2 <= reg_o.ps3_digout_on2.val.data(0);
-dig_cntrl.ps3.on2_pulseenb <= reg_o.ps3_digout_on2_pulseenb.val.data(0);
+dig_cntrl.ps3.polarity <= reg_o.polarity.val.data(2);
 dig_cntrl.ps3.reset <= reg_o.ps3_digout_reset.val.data(0);
 dig_cntrl.ps3.spare <= reg_o.ps3_digout_spare.val.data(0);
 dig_cntrl.ps3.park <= reg_o.ps3_digout_park.val.data(0);
@@ -576,7 +576,7 @@ reg_i.ps4_setpt_out.val.data <= std_logic_vector(resize(pid_stat.ps4.setptout,32
 -- Digital Outputs
 dig_cntrl.ps4.on1 <= reg_o.ps4_digout_on1.val.data(0);
 dig_cntrl.ps4.on2 <= reg_o.ps4_digout_on2.val.data(0);
-dig_cntrl.ps4.on2_pulseenb <= reg_o.ps4_digout_on2_pulseenb.val.data(0);
+dig_cntrl.ps4.polarity <= reg_o.polarity.val.data(3);
 dig_cntrl.ps4.reset <= reg_o.ps4_digout_reset.val.data(0);
 dig_cntrl.ps4.spare <= reg_o.ps4_digout_spare.val.data(0);
 dig_cntrl.ps4.park <= reg_o.ps4_digout_park.val.data(0);
