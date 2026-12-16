@@ -28,6 +28,7 @@ entity dac_chan is
     tenkhz_trig          : in std_logic;
     fofb_dac_setpt       : in signed(19 downto 0);
     dcct_adcs            : in t_dcct_adcs_onech;
+    dig_cntrl            : in t_dig_cntrl_onech;
     pid_cntrl            : in t_pid_cntrl_onech;
     pid_stat             : out t_pid_stat_onech;
     dac_numbits_sel      : in std_logic;
@@ -241,8 +242,8 @@ port map(
 dac_setpt <= dac_setpt_gainoff when pid_cntrl.digpid_enb = '0' else dac_setpt_digital;    
   
 
-dac_data <= std_logic_vector(dac_setpt);
-
+dac_data <= std_logic_vector(dac_setpt);  
+  
 
 
 -- write the SPI DAC

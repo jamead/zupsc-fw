@@ -29,12 +29,12 @@ architecture behv of digio_logic is
   signal ps_on1             : std_logic_vector(3 downto 0);
   signal ps_on2             : std_logic_vector(3 downto 0);
 
---  attribute mark_debug     : string;
---  attribute mark_debug of rcom: signal is "true";
---  attribute mark_debug of rsts: signal is "true";
---  attribute mark_debug of ps_on1: signal is "true";
---  attribute mark_debug of ps_on2: signal is "true";  
---  attribute mark_debug of dig_cntrl: signal is "true";
+  attribute mark_debug     : string;
+  attribute mark_debug of rcom: signal is "true";
+  attribute mark_debug of rsts: signal is "true";
+  attribute mark_debug of ps_on1: signal is "true";
+  attribute mark_debug of ps_on2: signal is "true";  
+  attribute mark_debug of dig_cntrl: signal is "true";
 
      
 begin
@@ -121,7 +121,7 @@ chan1_on2 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => '1',  
+    en         => dig_cntrl.ps1.polarity,  -- enable pulsing for unipolar case only  
     enable_in  => dig_cntrl.ps1.on2,
     en_out     => ps_on2(0), --rcom(0), 
     period_in  => 32d"1000000"  --1ms 
@@ -143,7 +143,7 @@ chan2_on2 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => '1', 
+    en         => dig_cntrl.ps2.polarity,  -- enable pulsing for unipolar case only   
     enable_in  => dig_cntrl.ps2.on2,
     en_out     => ps_on2(1), --rcom(4), 
     period_in  => 32d"1000000"  --1ms 
@@ -164,7 +164,7 @@ chan3_on2 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => '1', 
+    en         => dig_cntrl.ps3.polarity,  -- enable pulsing for unipolar case only  
     enable_in  => dig_cntrl.ps3.on2,
     en_out     => ps_on2(2), --rcom(8), 
     period_in  => 32d"1000000"   --1ms
@@ -175,7 +175,7 @@ chan4_on1 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => not dig_cntrl.ps1.polarity,  --0=bipolar (pulse), 1=unipolar (level),
+    en         => not dig_cntrl.ps4.polarity,  --0=bipolar (pulse), 1=unipolar (level),
     enable_in  => dig_cntrl.ps4.on1,
     en_out     => ps_on1(3), --rcom(12), 
     period_in  => 32d"1000000"  --1ms
@@ -185,7 +185,7 @@ chan4_on2 : entity work.pulse_enable
 port map(
     clk        => clk,
     reset      => reset,
-    en         => '1', 
+    en         => dig_cntrl.ps4.polarity,  -- enable pulsing for unipolar case only   
     enable_in  => dig_cntrl.ps4.on2,
     en_out     => ps_on2(3), --rcom(12), 
     period_in  => 32d"1000000"  --1ms

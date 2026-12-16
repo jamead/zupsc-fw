@@ -37,7 +37,9 @@ port (
 end entity;
 
 architecture arch of adc_ltc2376 is
-  
+
+
+
   type state_type is (IDLE,SET_CNV,WAIT_FOR_NOT_BUSY,SCLK_HI,SCLK_LO,DONE); 
   constant CNV_PULSE : natural := 4; --2 clock counts, 40ns, datasheet specifies min of 20ns
   constant CNV_WIDTH : natural := 152; --slightly more than 3us, max wait is 3us according to datasheet
@@ -68,6 +70,20 @@ architecture arch of adc_ltc2376 is
    attribute mark_debug of start     : signal is "true";
    attribute mark_debug of shift_reg0     : signal is "true";  
    attribute mark_debug of shift_reg1     : signal is "true";     
+   
+   
+function negate_clamped(sample : signed(19 downto 0)) return signed is
+begin
+    if sample = to_signed(-524288, sample'length) then
+        return to_signed(524287, sample'length);
+    end if;
+
+    return -sample;
+end function;  
+   
+   
+   
+   
    
 
 begin
@@ -146,8 +162,9 @@ begin
                 end if;     
      
            when DONE => 
-                dcct0 <= signed(shift_reg0(19 downto 0));
-                dcct1 <= signed(shift_reg1(19 downto 0));               
+                --need to flip sign because diff amp to ADC has inversion for better routing
+                dcct0 <= negate_clamped(signed(shift_reg0));
+                dcct1 <= negate_clamped(signed(shift_reg1));               
                 bit_count <= 0; 
                 data_rdy <= '1';
                 state <= idle;                 

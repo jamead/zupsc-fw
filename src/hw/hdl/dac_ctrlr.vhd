@@ -26,7 +26,8 @@ entity dac_ctrlr is
     clk                  : in std_logic; 
     reset                : in std_logic; 
     tenkhz_trig          : in std_logic;
-    dcct_adcs            : in t_dcct_adcs;  
+    dcct_adcs            : in t_dcct_adcs; 
+    dig_cntrl            : in t_dig_cntrl;
 	pid_cntrl            : in t_pid_cntrl;
 	pid_stat             : out t_pid_stat;   
     fofb_data            : in t_fofb_data;
@@ -58,6 +59,7 @@ dac0: entity work.dac_chan
     reset => reset,
     tenkhz_trig => tenkhz_trig,
     dcct_adcs => dcct_adcs.ps1, 
+    dig_cntrl => dig_cntrl.ps1,
     pid_cntrl => pid_cntrl.ps1,
     pid_stat => pid_stat.ps1,     
     fofb_dac_setpt => fofb_data.ps1_setpt,
@@ -76,6 +78,7 @@ dac1: entity work.dac_chan
     reset => reset,
     tenkhz_trig => tenkhz_trig,
     dcct_adcs => dcct_adcs.ps2, 
+    dig_cntrl => dig_cntrl.ps2,
     pid_cntrl => pid_cntrl.ps2,
     pid_stat => pid_stat.ps2,     
     fofb_dac_setpt => fofb_data.ps2_setpt,    
@@ -93,6 +96,7 @@ dac2: entity work.dac_chan
     reset => reset,
     tenkhz_trig => tenkhz_trig,
     dcct_adcs => dcct_adcs.ps3, 
+    dig_cntrl => dig_cntrl.ps3,
     pid_cntrl => pid_cntrl.ps3,
     pid_stat => pid_stat.ps3,     
     fofb_dac_setpt => fofb_data.ps3_setpt,    
@@ -110,6 +114,7 @@ dac3: entity work.dac_chan
     reset => reset,
     tenkhz_trig => tenkhz_trig,
     dcct_adcs => dcct_adcs.ps4, 
+    dig_cntrl => dig_cntrl.ps4,
     pid_cntrl => pid_cntrl.ps4,
     pid_stat => pid_stat.ps4,     
     fofb_dac_setpt => fofb_data.ps4_setpt,   
