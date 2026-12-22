@@ -128,6 +128,9 @@ proc doOnCreate {} {
   source ${TclPath}/fp_add.tcl    
   source ${TclPath}/fix20_to_float.tcl  
   source ${TclPath}/float_to_fix20.tcl 
+  source ${TclPath}/fp32_to_fp64.tcl 
+  source ${TclPath}/fp64_to_fp32.tcl 
+  source ${TclPath}/fp_add64.tcl 
   source ${TclPath}/fp_lim_hi.tcl 
   source ${TclPath}/fp_lim_lo.tcl 
   source ${TclPath}/dds_dac.tcl
